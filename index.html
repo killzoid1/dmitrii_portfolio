@@ -50,6 +50,7 @@
     }
     .contacts {
       display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -75,6 +76,29 @@
     }
     .btn-link.primary:hover {
       filter: brightness(1.1);
+    }
+    .btn-link.whatsapp {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #86efac;
+    }
+    .btn-link.whatsapp:hover {
+      background: rgba(37, 211, 102, 0.24);
+      border-color: #25d366;
+      color: #fff;
+    }
+    .btn-link.icon-only {
+      padding: 9px;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-link.icon-only svg {
+      width: 18px;
+      height: 18px;
+      display: block;
     }
     .toolbar {
       display: flex;
@@ -289,6 +313,53 @@
       color: var(--text);
       line-height: 1.38;
     }
+    .bottom-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .bottom-cta-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 12px 26px;
+    }
+    @keyframes contactHighlight {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+      }
+      25%, 75% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.55), 0 0 22px rgba(99, 102, 241, 0.55);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35), 0 0 14px rgba(99, 102, 241, 0.35);
+      }
+    }
+    @keyframes whatsappHighlight {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+      25%, 75% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.55), 0 0 22px rgba(37, 211, 102, 0.55);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.35), 0 0 14px rgba(37, 211, 102, 0.35);
+      }
+    }
+    .btn-link.primary.is-highlighted {
+      animation: contactHighlight 1.8s ease;
+    }
+    .btn-link.whatsapp.is-highlighted {
+      animation: whatsappHighlight 1.8s ease;
+    }
   </style>
 </head>
 <body>
@@ -299,15 +370,20 @@
         <p>Фото и видеосъёмка в Батуми · Монтаж · Моушн-анимация · Дизайн логотипов</p>
       </div>
       <div class="contacts">
-        <a class="btn-link primary" href="https://t.me/tokarev_offi" target="_blank" rel="noopener noreferrer">Telegram @tokarev_offi</a>
-        <a class="btn-link" href="https://www.instagram.com/tim_tokarevv" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="btn-link" href="https://www.facebook.com/profile.php?id=61596585661307" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="btn-link primary" id="btn-telegram" href="https://t.me/tokarev_offi" target="_blank" rel="noopener noreferrer">Telegram @tokarev_offi</a>
+        <a class="btn-link whatsapp" id="btn-whatsapp" href="https://wa.me/message/EZDBZY7N7NRJC1" target="_blank" rel="noopener noreferrer">Связь WhatsApp</a>
+        <a class="btn-link icon-only" href="https://www.instagram.com/tim_tokarevv" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a class="btn-link icon-only" href="https://www.facebook.com/profile.php?id=61596585661307" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
       </div>
     </header>
 
     <div class="toolbar">
       <div class="filters">
-        <button class="filter-btn active" data-filter="all">Все разделы</button><button class="filter-btn" data-filter="cat-1">Батуми <span class="count">4</span></button><button class="filter-btn" data-filter="cat-2">Тизеры <span class="count">5</span></button><button class="filter-btn" data-filter="cat-3">Подкасты <span class="count">5</span></button><button class="filter-btn" data-filter="cat-4">Выпуски интервью <span class="count">11</span></button><button class="filter-btn" data-filter="cat-5">Интерактивы <span class="count">5</span></button><button class="filter-btn" data-filter="cat-6">Бекстейджи <span class="count">3</span></button><button class="filter-btn" data-filter="cat-7">Дизайн-проекты <span class="count">8</span></button>
+        <button class="filter-btn active" data-filter="all">Все разделы</button><button class="filter-btn" data-filter="cat-1">Батуми <span class="count">4</span></button><button class="filter-btn" data-filter="cat-2">Тизеры <span class="count">5</span></button><button class="filter-btn" data-filter="cat-3">Подкасты <span class="count">5</span></button><button class="filter-btn" data-filter="cat-4">Выпуски интервью <span class="count">11</span></button><button class="filter-btn" data-filter="cat-5">Интерактивы <span class="count">5</span></button><button class="filter-btn" data-filter="cat-6">Бекстейджи <span class="count">3</span></button><button class="filter-btn" data-filter="cat-7">Дизайн-проекты <span class="count">9</span></button>
       </div>
       <button class="toggle-all-btn" id="toggleAllBtn">Свернуть все</button>
     </div>
@@ -919,7 +995,7 @@
         <div class="cat-title-wrap">
           <span class="chevron">▾</span>
           <h2>Дизайн-проекты</h2>
-          <span class="cat-badge">8</span>
+          <span class="cat-badge">9</span>
         </div>
       </summary>
       <div class="grid">
@@ -1052,9 +1128,25 @@
             <h3 class="card-title">Дизайнкод логотипа и анимация рубрики Встреч в квадрате</h3>
           </div>
         </a>
+        <a class="card" href="#" onclick="return false;">
+          <div class="thumb-wrap">
+            <img src="img/c7_r10.jpg" style="object-fit: contain;" alt="Дизайн и анимация рубрики ЧТО? ГДЕ? ПОДКАСТ!" loading="lazy" onerror="handleImgError(this)">
+            <div class="thumb-fallback" style="display:none;">
+              <div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+              <span class="fallback-title">Дизайн и анимация рубрики ЧТО? ГДЕ? ПОДКАСТ!</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Дизайн и анимация рубрики ЧТО? ГДЕ? ПОДКАСТ!</h3>
+          </div>
+        </a>
       </div>
     </details>
     </main>
+
+    <div class="bottom-cta">
+      <button type="button" class="btn-link primary bottom-cta-btn" id="scrollContactBtn">Написать сообщение</button>
+    </div>
   </div>
 
   <script>
@@ -1099,6 +1191,25 @@
         if (sec.style.display !== 'none') sec.open = allOpen;
       });
       toggleAllBtn.textContent = allOpen ? 'Свернуть все' : 'Развернуть все';
+    });
+
+    const scrollContactBtn = document.getElementById('scrollContactBtn');
+    const btnTelegram = document.getElementById('btn-telegram');
+    const btnWhatsapp = document.getElementById('btn-whatsapp');
+    let highlightTimer = null;
+
+    scrollContactBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      [btnTelegram, btnWhatsapp].forEach(el => {
+        el.classList.remove('is-highlighted');
+        void el.offsetWidth;
+        el.classList.add('is-highlighted');
+      });
+      clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        btnTelegram.classList.remove('is-highlighted');
+        btnWhatsapp.classList.remove('is-highlighted');
+      }, 2000);
     });
   </script>
 </body>
