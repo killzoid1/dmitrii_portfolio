@@ -10,7 +10,7 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Дмитрий Токарев (@tokarev_offi) — Портфолио | Батуми</title>
+  <title>Дмитрий Видеограф @tokarev_offi - Портфолио</title>
   <style>
     :root {
       --bg: #0b0c10;
@@ -367,20 +367,311 @@
     .btn-link.whatsapp.is-highlighted {
       animation: whatsappHighlight 1.8s ease;
     }
+
+    /* Intent gate overlay & blurred background */
+    body.intent-open {
+      overflow: hidden;
+    }
+    .container {
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+    body.intent-open .container {
+      filter: blur(12px) saturate(0.85);
+      transform: scale(1.015);
+      pointer-events: none;
+      user-select: none;
+    }
+    .intent-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      background: rgba(11, 12, 16, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .intent-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intent-btn {
+      position: relative;
+      width: min(380px, 84vw);
+      padding: 26px 36px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-family: inherit;
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transform: skewX(-18deg);
+      border-radius: 6px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    .intent-btn span {
+      display: inline-block;
+      transform: skewX(18deg);
+    }
+    .intent-btn:hover {
+      transform: skewX(-18deg) translateY(-3px) scale(1.03);
+      filter: brightness(1.08);
+    }
+    .intent-btn:active {
+      transform: skewX(-18deg) translateY(0) scale(0.99);
+    }
+    .intent-btn--contact {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 55%, #f59e0b 100%);
+      box-shadow: 0 16px 40px rgba(249, 115, 22, 0.35), 0 0 0 1px rgba(254, 215, 170, 0.35) inset;
+    }
+    .intent-btn--contact:hover {
+      box-shadow: 0 20px 48px rgba(249, 115, 22, 0.5), 0 0 0 1px rgba(254, 243, 199, 0.6) inset;
+    }
+    .intent-btn--portfolio {
+      background: rgba(20, 22, 29, 0.88);
+      border: 1.5px solid rgba(99, 102, 241, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(99, 102, 241, 0.18);
+    }
+    .intent-btn--portfolio:hover {
+      background: rgba(99, 102, 241, 0.92);
+      border-color: rgba(165, 180, 252, 0.9);
+      box-shadow: 0 20px 48px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Contacts glow & hand-drawn wiggle arrows */
+    .contacts {
+      position: relative;
+      z-index: 2;
+    }
+    .contacts::before {
+      content: "";
+      position: absolute;
+      inset: -10px -14px;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at center, rgba(249, 115, 22, 0.28) 0%, rgba(239, 68, 68, 0.14) 55%, transparent 78%);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.28), 0 0 48px rgba(239, 68, 68, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.45s ease;
+    }
+    .contacts.is-glowing::before {
+      opacity: 1;
+      animation: contactsWarmGlow 1.1s ease-in-out infinite alternate;
+    }
+    .contacts.is-glowing .btn-link {
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.28), 0 0 26px rgba(239, 68, 68, 0.18);
+    }
+    @keyframes contactsWarmGlow {
+      from {
+        opacity: 0.72;
+        transform: scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+    .contact-arrows {
+      position: absolute;
+      inset: -44px -54px;
+      width: calc(100% + 108px);
+      height: calc(100% + 88px);
+      pointer-events: none;
+      z-index: 3;
+      overflow: visible;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .contacts.is-glowing .contact-arrows {
+      opacity: 1;
+    }
+    .contact-arrows path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.45));
+    }
+    .contacts.is-glowing .contact-arrows path {
+      animation: drawArrow 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .contacts.is-glowing .contact-arrows .wiggle-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: arrowWiggleA 0.24s steps(2, end) infinite;
+    }
+    .contacts.is-glowing .contact-arrows .wiggle-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: arrowWiggleB 0.28s steps(2, end) infinite;
+    }
+    @keyframes drawArrow {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes arrowWiggleA {
+      0% { transform: translate(0, 0) rotate(-1.6deg); }
+      50% { transform: translate(1.2px, -1px) rotate(1.8deg); }
+      100% { transform: translate(-1px, 1px) rotate(-1.2deg); }
+    }
+    @keyframes arrowWiggleB {
+      0% { transform: translate(-1px, 0.8px) rotate(1.5deg); }
+      50% { transform: translate(1px, -1.2px) rotate(-1.9deg); }
+      100% { transform: translate(0.6px, 0.6px) rotate(1.2deg); }
+    }
+    @media (max-width: 640px) {
+      .intent-btn {
+        padding: 22px 24px;
+        transform: skewX(-12deg);
+      }
+      .intent-btn span {
+        transform: skewX(12deg);
+      }
+      .intent-btn:hover {
+        transform: skewX(-12deg) translateY(-2px) scale(1.02);
+      }
+      .contact-arrows {
+        inset: -34px -18px;
+        width: calc(100% + 36px);
+        height: calc(100% + 68px);
+      }
+    }
+
+    /* Portfolio staircase & magic reveal animation */
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9500;
+    }
+    .cat-section {
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .cat-section.anim-pre {
+      opacity: 0;
+      transform: translateX(-56px) scale(0.985);
+    }
+    .cat-section.anim-in {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    .cat-section.anim-magic-open {
+      border-color: rgba(99, 102, 241, 0.55);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.16), 0 0 10px rgba(245, 158, 11, 0.12);
+    }
+    .cat-section .grid {
+      box-sizing: border-box;
+    }
+    .cat-section.is-expanding .grid {
+      overflow: hidden;
+      will-change: max-height, opacity;
+    }
+    .cat-section.anim-magic-open .card {
+      animation: magicCardPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .cat-section.anim-magic-open .card:nth-child(2) { animation-delay: 0.05s; }
+    .cat-section.anim-magic-open .card:nth-child(3) { animation-delay: 0.1s; }
+    .cat-section.anim-magic-open .card:nth-child(4) { animation-delay: 0.15s; }
+    .cat-section.anim-magic-open .card:nth-child(5) { animation-delay: 0.2s; }
+    .cat-section.anim-magic-open .card:nth-child(n+6) { animation-delay: 0.25s; }
+    @keyframes magicCardPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
   </style>
 </head>
-<body>
+<body class="intent-open">
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2KFL8QS"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+
+  <div class="intent-overlay" id="intentOverlay" role="dialog" aria-modal="true" aria-label="Выберите действие">
+    <button type="button" class="intent-btn intent-btn--contact" id="intentContactBtn">
+      <span>Связаться со мной</span>
+    </button>
+    <button type="button" class="intent-btn intent-btn--portfolio" id="intentPortfolioBtn">
+      <span>Мои работы</span>
+    </button>
+  </div>
+
   <div class="container">
     <header>
       <div class="brand">
-        <h1>Дмитрий · Портфолио</h1>
+        <h1>Привет, Я Дмитрий Видеограф</h1>
         <p>Фото и видеосъёмка в Батуми · Монтаж · Моушн-анимация · Дизайн логотипов</p>
       </div>
-      <div class="contacts">
+      <div class="contacts" id="contactsBlock">
+        <svg class="contact-arrows" viewBox="0 0 560 170" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Top arrows -->
+          <g class="wiggle-a">
+            <path d="M98,8 C108,22 118,32 126,44" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.04s;" />
+            <path d="M108,42 L126,44 L125,25" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.14s;" />
+          </g>
+          <g class="wiggle-b">
+            <path d="M210,4 C205,20 202,31 200,45" stroke="#f97316" stroke-width="3.8" style="animation-delay: 0.1s;" />
+            <path d="M188,30 L200,45 L214,31" stroke="#f97316" stroke-width="3.8" style="animation-delay: 0.18s;" />
+          </g>
+          <g class="wiggle-a">
+            <path d="M332,6 C324,20 318,31 312,45" stroke="#f59e0b" stroke-width="3.8" style="animation-delay: 0.07s;" />
+            <path d="M302,28 L312,45 L328,33" stroke="#f59e0b" stroke-width="3.8" style="animation-delay: 0.16s;" />
+          </g>
+          <g class="wiggle-b">
+            <path d="M446,10 C438,24 432,33 428,45" stroke="#fb7185" stroke-width="3.8" style="animation-delay: 0.12s;" />
+            <path d="M417,29 L428,45 L443,35" stroke="#fb7185" stroke-width="3.8" style="animation-delay: 0.2s;" />
+          </g>
+          <!-- Left & Right arrows -->
+          <g class="wiggle-b">
+            <path d="M8,66 C24,72 35,76 48,80" stroke="#fb923c" stroke-width="4" style="animation-delay: 0.08s;" />
+            <path d="M34,66 L48,80 L30,90" stroke="#fb923c" stroke-width="4" style="animation-delay: 0.18s;" />
+          </g>
+          <g class="wiggle-a">
+            <path d="M552,62 C536,68 525,74 512,80" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.06s;" />
+            <path d="M527,66 L512,80 L530,90" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.16s;" />
+          </g>
+          <!-- Bottom arrows -->
+          <g class="wiggle-a">
+            <path d="M82,162 C92,146 98,136 106,124" stroke="#fde68a" stroke-width="4" style="animation-delay: 0.14s;" />
+            <path d="M89,134 L106,124 L112,143" stroke="#fde68a" stroke-width="4" style="animation-delay: 0.24s;" />
+          </g>
+          <g class="wiggle-b">
+            <path d="M214,166 C206,150 202,138 198,123" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.05s;" />
+            <path d="M187,139 L198,123 L212,136" stroke="#ef4444" stroke-width="4" style="animation-delay: 0.15s;" />
+          </g>
+          <g class="wiggle-a">
+            <path d="M346,164 C338,148 334,136 330,124" stroke="#f59e0b" stroke-width="3.8" style="animation-delay: 0.11s;" />
+            <path d="M318,139 L330,124 L344,137" stroke="#f59e0b" stroke-width="3.8" style="animation-delay: 0.21s;" />
+          </g>
+          <g class="wiggle-b">
+            <path d="M472,158 C462,144 452,134 440,123" stroke="#f97316" stroke-width="4" style="animation-delay: 0.09s;" />
+            <path d="M443,142 L440,123 L459,127" stroke="#f97316" stroke-width="4" style="animation-delay: 0.19s;" />
+          </g>
+        </svg>
         <a class="btn-link primary" id="btn-telegram" href="https://t.me/tokarev_offi" target="_blank" rel="noopener noreferrer">Telegram @tokarev_offi</a>
         <a class="btn-link whatsapp" id="btn-whatsapp" href="https://wa.me/message/EZDBZY7N7NRJC1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="btn-link icon-only" href="https://www.instagram.com/tim_tokarevv" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
@@ -1207,21 +1498,274 @@
     const scrollContactBtn = document.getElementById('scrollContactBtn');
     const btnTelegram = document.getElementById('btn-telegram');
     const btnWhatsapp = document.getElementById('btn-whatsapp');
+    const contactsBlock = document.getElementById('contactsBlock');
+    const intentOverlay = document.getElementById('intentOverlay');
+    const intentContactBtn = document.getElementById('intentContactBtn');
+    const intentPortfolioBtn = document.getElementById('intentPortfolioBtn');
     let highlightTimer = null;
+    let glowTimer = null;
 
-    scrollContactBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function triggerContactsSpotlight() {
+      if (!contactsBlock) return;
+      contactsBlock.classList.remove('is-glowing');
+      void contactsBlock.offsetWidth;
+      contactsBlock.classList.add('is-glowing');
+
       [btnTelegram, btnWhatsapp].forEach(el => {
         el.classList.remove('is-highlighted');
         void el.offsetWidth;
         el.classList.add('is-highlighted');
       });
+
       clearTimeout(highlightTimer);
+      clearTimeout(glowTimer);
       highlightTimer = setTimeout(() => {
         btnTelegram.classList.remove('is-highlighted');
         btnWhatsapp.classList.remove('is-highlighted');
       }, 2000);
-    });
+      glowTimer = setTimeout(() => {
+        contactsBlock.classList.remove('is-glowing');
+      }, 3200);
+    }
+
+    function closeIntentOverlay() {
+      document.body.classList.remove('intent-open');
+      intentOverlay.classList.add('is-hidden');
+    }
+
+    /* Geometric shapes particle burst on canvas */
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+    const fxColors = [
+      '#6366f1', '#38bdf8', '#f59e0b', '#f97316',
+      '#ef4444', '#fb7185', '#a78bfa', '#34d399',
+      '#fde68a', '#f3f4f6'
+    ];
+    const fxShapes = ['triangle', 'diamond', 'square', 'circle', 'ring', 'plus'];
+    let particles = [];
+    let fxRaf = null;
+
+    function resizeFxCanvas() {
+      if (!fxCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFxCanvas();
+    window.addEventListener('resize', resizeFxCanvas);
+
+    function spawnGeoBurst(rect, count = 10) {
+      if (!fxCtx || !rect) return;
+      // Only skip if completely far off-screen
+      if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return;
+
+      for (let i = 0; i < count; i++) {
+        const x = rect.left + Math.random() * rect.width;
+        const y = rect.top + rect.height * (0.25 + Math.random() * 0.5);
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.8;
+        const speed = 2.0 + Math.random() * 3.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed * (0.85 + Math.random() * 0.55),
+          vy: Math.sin(angle) * speed - (0.9 + Math.random() * 1.6),
+          gravity: 0.14 + Math.random() * 0.08,
+          drag: 0.992,
+          size: 4.5 + Math.random() * 6.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.18,
+          alpha: 0.5,
+          fade: 0.006 + Math.random() * 0.005,
+          color: fxColors[Math.floor(Math.random() * fxColors.length)],
+          shape: fxShapes[Math.floor(Math.random() * fxShapes.length)]
+        });
+      }
+
+      if (!fxRaf) {
+        fxRaf = requestAnimationFrame(tickFx);
+      }
+    }
+
+    function drawShape(p) {
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.alpha);
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      fxCtx.strokeStyle = p.color;
+      fxCtx.lineWidth = Math.max(1.8, p.size * 0.24);
+      const s = p.size;
+
+      switch (p.shape) {
+        case 'triangle':
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, -s * 0.65);
+          fxCtx.lineTo(s * 0.6, s * 0.5);
+          fxCtx.lineTo(-s * 0.6, s * 0.5);
+          fxCtx.closePath();
+          fxCtx.fill();
+          break;
+        case 'diamond':
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, -s * 0.65);
+          fxCtx.lineTo(s * 0.5, 0);
+          fxCtx.lineTo(0, s * 0.65);
+          fxCtx.lineTo(-s * 0.5, 0);
+          fxCtx.closePath();
+          fxCtx.fill();
+          break;
+        case 'square':
+          fxCtx.fillRect(-s * 0.45, -s * 0.45, s * 0.9, s * 0.9);
+          break;
+        case 'circle':
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, s * 0.45, 0, Math.PI * 2);
+          fxCtx.fill();
+          break;
+        case 'ring':
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, s * 0.48, 0, Math.PI * 2);
+          fxCtx.stroke();
+          break;
+        case 'plus':
+          fxCtx.beginPath();
+          fxCtx.moveTo(-s * 0.5, 0);
+          fxCtx.lineTo(s * 0.5, 0);
+          fxCtx.moveTo(0, -s * 0.5);
+          fxCtx.lineTo(0, s * 0.5);
+          fxCtx.stroke();
+          break;
+      }
+      fxCtx.restore();
+    }
+
+    function tickFx() {
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const next = [];
+      for (const p of particles) {
+        p.vx *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.alpha -= p.fade;
+        if (p.alpha > 0.02 && p.y < window.innerHeight + 60) {
+          drawShape(p);
+          next.push(p);
+        }
+      }
+      particles = next;
+      if (particles.length > 0) {
+        fxRaf = requestAnimationFrame(tickFx);
+      } else {
+        fxRaf = null;
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function smoothExpandSection(sec) {
+      const grid = sec.querySelector('.grid');
+      sec.open = true;
+      if (!grid) return;
+
+      sec.classList.add('is-expanding');
+      grid.style.transition = 'none';
+      grid.style.maxHeight = 'none';
+      grid.style.paddingTop = '';
+      grid.style.paddingBottom = '';
+      const targetHeight = grid.scrollHeight;
+
+      grid.style.maxHeight = '0px';
+      grid.style.opacity = '0';
+      grid.style.paddingTop = '0px';
+      grid.style.paddingBottom = '0px';
+      void grid.offsetHeight;
+
+      grid.style.transition = 'max-height 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease, padding 0.48s ease';
+      grid.style.maxHeight = targetHeight + 'px';
+      grid.style.opacity = '1';
+      grid.style.paddingTop = '';
+      grid.style.paddingBottom = '';
+
+      setTimeout(() => {
+        grid.style.transition = '';
+        grid.style.maxHeight = '';
+        grid.style.opacity = '';
+        sec.classList.remove('is-expanding');
+      }, 640);
+    }
+
+    function playPortfolioReveal() {
+      const list = Array.from(sections);
+      // Ensure all sections are shown & collapsed before the dramatic entrance
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      list.forEach(sec => {
+        sec.style.display = '';
+        sec.open = false;
+        sec.classList.remove('anim-in', 'anim-magic-open', 'is-expanding');
+        sec.classList.add('anim-pre');
+      });
+      allOpen = false;
+      toggleAllBtn.textContent = 'Развернуть все';
+
+      closeIntentOverlay();
+
+      const startDelay = 160;
+      const slideStagger = 75;
+      // Step 1: Staircase slide-in from left to right (top to bottom)
+      list.forEach((sec, idx) => {
+        setTimeout(() => {
+          sec.classList.remove('anim-pre');
+          sec.classList.add('anim-in');
+        }, startDelay + idx * slideStagger);
+      });
+
+      // Step 2: Magically expand from the bottom section upward with smooth height & subtle geometric bursts
+      const expandStart = startDelay + list.length * slideStagger + 240;
+      const expandStagger = 220;
+      const reversed = list.slice().reverse();
+
+      reversed.forEach((sec, idx) => {
+        setTimeout(() => {
+          const summary = sec.querySelector('.cat-header') || sec;
+          smoothExpandSection(sec);
+          sec.classList.add('anim-magic-open');
+          spawnGeoBurst(summary.getBoundingClientRect(), 10);
+          setTimeout(() => {
+            sec.classList.remove('anim-magic-open');
+          }, 950);
+        }, expandStart + idx * expandStagger);
+      });
+
+      setTimeout(() => {
+        allOpen = true;
+        toggleAllBtn.textContent = 'Свернуть все';
+        list.forEach(sec => sec.classList.remove('anim-in'));
+      }, expandStart + reversed.length * expandStagger + 650);
+    }
+
+    if (intentPortfolioBtn) {
+      intentPortfolioBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        playPortfolioReveal();
+      });
+    }
+
+    if (intentContactBtn) {
+      intentContactBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        closeIntentOverlay();
+        setTimeout(triggerContactsSpotlight, 220);
+      });
+    }
+
+    if (scrollContactBtn) {
+      scrollContactBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        triggerContactsSpotlight();
+      });
+    }
   </script>
 </body>
 </html>
