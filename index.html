@@ -115,6 +115,12 @@
       gap: 12px;
       margin-bottom: 28px;
     }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .filters {
       display: flex;
       gap: 8px;
@@ -159,25 +165,27 @@
       color: var(--text);
     }
     details.cat-section {
-      background: rgba(20, 22, 29, 0.45);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      overflow: hidden;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      margin-bottom: 24px;
+      overflow: visible;
     }
     summary.cat-header {
       list-style: none;
       cursor: pointer;
-      padding: 16px 20px;
+      padding: 15px 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       user-select: none;
-      transition: background 0.15s ease;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.24) 0%, #1f2538 38%, #181c29 100%);
+      clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+      transition: background 0.15s ease, filter 0.15s ease;
     }
     summary.cat-header::-webkit-details-marker { display: none; }
     summary.cat-header:hover {
-      background: rgba(255, 255, 255, 0.02);
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.34) 0%, #252c42 42%, #1d2233 100%);
     }
     .cat-title-wrap {
       display: flex;
@@ -198,18 +206,23 @@
       font-weight: 600;
     }
     .cat-badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      color: #e0e7ff;
       font-size: 0.78rem;
-      padding: 2px 9px;
-      border-radius: 999px;
+      padding: 2px 10px;
+      border-radius: 0;
+      transform: skewX(-16deg);
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
-      padding: 4px 20px 22px;
+      padding: 18px 20px 22px;
+      background: #141824;
+      border: 1px solid #353d56;
+      border-top: 1px solid #3d4663;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
     }
     .card {
       display: flex;
@@ -533,6 +546,32 @@
       100% { transform: translate(0.6px, 0.6px) rotate(1.2deg); }
     }
     @media (max-width: 640px) {
+      header {
+        align-items: center;
+        text-align: center;
+      }
+      .contacts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 340px;
+        margin: 18px auto 10px;
+      }
+      .contacts .btn-link {
+        width: 100%;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
+      .contacts .btn-link.icon-only {
+        width: 100%;
+        height: 44px;
+      }
       .intent-btn {
         padding: 22px 24px;
         transform: skewX(-12deg);
@@ -544,9 +583,9 @@
         transform: skewX(-12deg) translateY(-2px) scale(1.02);
       }
       .contact-arrows {
-        inset: -34px -18px;
-        width: calc(100% + 36px);
-        height: calc(100% + 68px);
+        inset: -38px -22px;
+        width: calc(100% + 44px);
+        height: calc(100% + 76px);
       }
     }
 
@@ -685,9 +724,12 @@
 
     <div class="toolbar">
       <div class="filters">
-        <button class="filter-btn active" data-filter="all">Все разделы</button><button class="filter-btn" data-filter="cat-1">Батуми <span class="count">4</span></button><button class="filter-btn" data-filter="cat-2">Тизеры <span class="count">5</span></button><button class="filter-btn" data-filter="cat-3">Подкасты <span class="count">5</span></button><button class="filter-btn" data-filter="cat-4">Выпуски интервью <span class="count">11</span></button><button class="filter-btn" data-filter="cat-5">Интерактивы <span class="count">5</span></button><button class="filter-btn" data-filter="cat-6">Бекстейджи <span class="count">3</span></button><button class="filter-btn" data-filter="cat-7">Дизайн-проекты <span class="count">9</span></button>
+        <button class="filter-btn" data-filter="cat-1">Батуми <span class="count">4</span></button><button class="filter-btn" data-filter="cat-2">Тизеры <span class="count">5</span></button><button class="filter-btn" data-filter="cat-3">Подкасты <span class="count">5</span></button><button class="filter-btn" data-filter="cat-4">Выпуски интервью <span class="count">11</span></button><button class="filter-btn" data-filter="cat-5">Интерактивы <span class="count">5</span></button><button class="filter-btn" data-filter="cat-6">Бекстейджи <span class="count">3</span></button><button class="filter-btn" data-filter="cat-7">Дизайн-проекты <span class="count">9</span></button>
       </div>
-      <button class="toggle-all-btn" id="toggleAllBtn">Свернуть все</button>
+      <div class="toolbar-actions">
+        <button class="filter-btn active" data-filter="all">Показать все</button>
+        <button class="toggle-all-btn" id="toggleAllBtn">Свернуть все</button>
+      </div>
     </div>
 
     <main>
@@ -1471,11 +1513,25 @@
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         const target = btn.dataset.filter;
+        const wasActive = btn.classList.contains('active');
+        filterBtns.forEach(b => b.classList.remove('active'));
+
+        if (target === 'all' || wasActive) {
+          const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+          if (allBtn) allBtn.classList.add('active');
+          sections.forEach(sec => {
+            sec.style.display = '';
+            sec.open = true;
+          });
+          allOpen = true;
+          toggleAllBtn.textContent = 'Свернуть все';
+          return;
+        }
+
+        btn.classList.add('active');
         sections.forEach(sec => {
-          if (target === 'all' || sec.id === target) {
+          if (sec.id === target) {
             sec.style.display = '';
             sec.open = true;
           } else {
@@ -1711,8 +1767,8 @@
 
       closeIntentOverlay();
 
-      const startDelay = 160;
-      const slideStagger = 75;
+      const startDelay = 140;
+      const slideStagger = 55;
       // Step 1: Staircase slide-in from left to right (top to bottom)
       list.forEach((sec, idx) => {
         setTimeout(() => {
@@ -1721,9 +1777,9 @@
         }, startDelay + idx * slideStagger);
       });
 
-      // Step 2: Magically expand from the bottom section upward with smooth height & subtle geometric bursts
-      const expandStart = startDelay + list.length * slideStagger + 240;
-      const expandStagger = 220;
+      // Step 2: Almost simultaneous smooth staircase expand from bottom to top, lightweight particles
+      const expandStart = startDelay + list.length * slideStagger + 160;
+      const expandStagger = 75;
       const reversed = list.slice().reverse();
 
       reversed.forEach((sec, idx) => {
@@ -1731,10 +1787,11 @@
           const summary = sec.querySelector('.cat-header') || sec;
           smoothExpandSection(sec);
           sec.classList.add('anim-magic-open');
-          spawnGeoBurst(summary.getBoundingClientRect(), 10);
+          const count = Math.max(1, Math.round(1 + (idx / Math.max(1, reversed.length - 1)) * 4));
+          spawnGeoBurst(summary.getBoundingClientRect(), count);
           setTimeout(() => {
             sec.classList.remove('anim-magic-open');
-          }, 950);
+          }, 800);
         }, expandStart + idx * expandStagger);
       });
 
