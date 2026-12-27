@@ -641,6 +641,128 @@
         transform: translateY(0) scale(1);
       }
     }
+
+    /* VK Video modal player */
+    body.video-modal-open {
+      overflow: hidden;
+    }
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 8, 12, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .video-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .video-modal-dialog {
+      width: min(960px, 100%);
+      background: #141824;
+      border: 1px solid #353d56;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-modal.is-open .video-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+    .video-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, #1d2233 50%, #181c29 100%);
+      border-bottom: 1px solid #353d56;
+    }
+    .video-modal-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .video-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .video-modal-ext {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #e0e7ff;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      padding: 6px 11px;
+      transition: 0.16s ease;
+    }
+    .video-modal-ext:hover {
+      background: rgba(99, 102, 241, 0.4);
+      color: #fff;
+    }
+    .video-modal-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #353d56;
+      background: #14161d;
+      color: var(--text);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.16s ease;
+    }
+    .video-modal-close:hover {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fff;
+    }
+    .video-modal-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-modal-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .video-modal {
+        padding: 12px;
+      }
+      .video-modal-header {
+        padding: 10px 12px;
+      }
+      .video-modal-title {
+        font-size: 0.86rem;
+      }
+      .video-modal-ext {
+        padding: 5px 8px;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 <body class="intent-open">
@@ -1493,6 +1615,21 @@
     </div>
   </div>
 
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Плеер VK Video">
+    <div class="video-modal-dialog">
+      <div class="video-modal-header">
+        <div class="video-modal-title" id="videoModalTitle">VK Video</div>
+        <div class="video-modal-actions">
+          <a class="video-modal-ext" id="videoModalExt" href="#" target="_blank" rel="noopener noreferrer">Открыть в VK Video ↗</a>
+          <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Закрыть">×</button>
+        </div>
+      </div>
+      <div class="video-modal-frame-wrap">
+        <iframe id="videoModalFrame" src="" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     function handleImgError(img) {
       const exts = ['png', 'jpeg', 'webp'];
@@ -1823,6 +1960,62 @@
         triggerContactsSpotlight();
       });
     }
+
+    /* Auto-embed VK Video modal player */
+    const videoModal = document.getElementById('videoModal');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalExt = document.getElementById('videoModalExt');
+    const videoModalFrame = document.getElementById('videoModalFrame');
+    const videoModalClose = document.getElementById('videoModalClose');
+
+    function openVkVideoModal(embedUrl, originalUrl, title) {
+      if (!videoModal || !videoModalFrame) return;
+      videoModalTitle.textContent = title || 'VK Video';
+      videoModalExt.href = originalUrl;
+      videoModalFrame.src = embedUrl;
+      videoModal.classList.add('is-open');
+      videoModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('video-modal-open');
+    }
+
+    function closeVkVideoModal() {
+      if (!videoModal || !videoModalFrame) return;
+      videoModal.classList.remove('is-open');
+      videoModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('video-modal-open');
+      videoModalFrame.src = '';
+    }
+
+    document.querySelectorAll('a.card').forEach(card => {
+      const href = card.getAttribute('href') || '';
+      const match = href.match(/vkvideo\.ru\/video(-?\d+)_(\d+)/i);
+      if (!match) return;
+
+      card.addEventListener('click', e => {
+        // Allow Cmd/Ctrl/Shift/middle-click to open in a new tab normally
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const oid = match[1];
+        const id = match[2];
+        const embedUrl = `https://vkvideo.ru/video_ext.php?oid=${oid}&id=${id}&hd=2&autoplay=1`;
+        const titleEl = card.querySelector('.card-title');
+        openVkVideoModal(embedUrl, href, titleEl ? titleEl.textContent.trim() : 'VK Video');
+      });
+    });
+
+    if (videoModalClose) {
+      videoModalClose.addEventListener('click', closeVkVideoModal);
+    }
+    if (videoModal) {
+      videoModal.addEventListener('click', e => {
+        if (e.target === videoModal) closeVkVideoModal();
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && videoModal && videoModal.classList.contains('is-open')) {
+        closeVkVideoModal();
+      }
+    });
   </script>
 </body>
 </html>
