@@ -12,6 +12,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дмитрий Видеограф @tokarev_offi - Портфолио</title>
   <style>
+    @font-face {
+      font-family: "Medeo Sans";
+      src: url("webfonts/MedeoSansVariable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       --bg: #0b0c10;
       --surface: #14161d;
@@ -25,7 +32,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Medeo Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -34,6 +41,8 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
     header {
       display: flex;
@@ -48,7 +57,7 @@
     .brand h1 {
       font-size: clamp(1.6rem, 3vw, 2.2rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.01em;
     }
     .brand p {
       color: var(--muted);
@@ -598,6 +607,48 @@
       pointer-events: none;
       z-index: 9500;
     }
+    .scan-sweep {
+      position: fixed;
+      left: -5%;
+      right: -5%;
+      top: 0;
+      height: 190px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform: translateY(0);
+      background: linear-gradient(
+        to bottom,
+        rgba(99, 102, 241, 0) 0%,
+        rgba(129, 140, 248, 0.16) 24%,
+        rgba(249, 115, 22, 0.3) 38%,
+        rgba(253, 224, 71, 0.42) 50%,
+        rgba(249, 115, 22, 0.3) 62%,
+        rgba(129, 140, 248, 0.16) 76%,
+        rgba(99, 102, 241, 0) 100%
+      );
+      filter: blur(16px);
+      will-change: transform, opacity;
+    }
+    .scan-sweep::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 44px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(165, 180, 252, 0.22) 15%,
+        rgba(253, 230, 138, 0.42) 50%,
+        rgba(165, 180, 252, 0.22) 85%,
+        transparent 100%
+      );
+      box-shadow: 0 0 42px rgba(253, 224, 71, 0.28), 0 0 70px rgba(99, 102, 241, 0.3);
+      filter: blur(6px);
+    }
     .cat-section {
       transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -772,6 +823,7 @@
 </head>
 <body class="intent-open">
   <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="scan-sweep" id="scanSweep" aria-hidden="true"></div>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2KFL8QS"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1941,7 +1993,30 @@
         allOpen = true;
         toggleAllBtn.textContent = 'Свернуть все';
         list.forEach(sec => sec.classList.remove('anim-in'));
-      }, expandStart + reversed.length * expandStagger + 650);
+        triggerScanSweep();
+      }, expandStart + reversed.length * expandStagger + 620);
+    }
+
+    function triggerScanSweep() {
+      const sweep = document.getElementById('scanSweep');
+      const header = document.querySelector('header');
+      if (!sweep) return;
+
+      const halfH = (sweep.offsetHeight || 190) / 2;
+      const startY = window.innerHeight + 60;
+      const stopY = header ? header.getBoundingClientRect().bottom : 140;
+      const endY = stopY - halfH;
+
+      sweep.animate([
+        { transform: `translateY(${startY}px)`, opacity: 0 },
+        { transform: `translateY(${startY - (startY - endY) * 0.14}px)`, opacity: 0.9, offset: 0.16 },
+        { transform: `translateY(${startY - (startY - endY) * 0.88}px)`, opacity: 0.85, offset: 0.86 },
+        { transform: `translateY(${endY}px)`, opacity: 0 }
+      ], {
+        duration: 2400,
+        easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        fill: 'none'
+      });
     }
 
     if (intentPortfolioBtn) {
@@ -2012,6 +2087,13 @@
       card.addEventListener('click', e => {
         // Allow Cmd/Ctrl/Shift/middle-click to open in a new tab normally
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        // Google Drive /preview iframe is broken on narrow mobile screens (tiny controls/zoom),
+        // so on mobile let Google Drive file links open natively in a new tab / Drive app.
+        if (driveFileMatch && window.matchMedia('(max-width: 640px)').matches) {
+          return;
+        }
+
         e.preventDefault();
         const titleEl = card.querySelector('.card-title');
         const title = titleEl ? titleEl.textContent.trim() : 'Просмотр';
