@@ -425,6 +425,15 @@
       visibility: hidden;
       pointer-events: none;
     }
+    .intent-title {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
     .intent-btn {
       position: relative;
       width: min(380px, 84vw);
@@ -830,6 +839,7 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <div class="intent-overlay" id="intentOverlay" role="dialog" aria-modal="true" aria-label="Выберите действие">
+    <div class="intent-title">Дмитрий Видеограф</div>
     <button type="button" class="intent-btn intent-btn--contact" id="intentContactBtn">
       <span>Связаться со мной</span>
     </button>
