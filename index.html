@@ -2002,11 +2002,15 @@
         }, expandStart + idx * expandStagger);
       });
 
+      // Start glowing background sweep early, right as sections begin expanding upward
+      setTimeout(() => {
+        triggerScanSweep();
+      }, expandStart + 80);
+
       setTimeout(() => {
         allOpen = true;
         toggleAllBtn.textContent = 'Свернуть все';
         list.forEach(sec => sec.classList.remove('anim-in'));
-        triggerScanSweep();
       }, expandStart + reversed.length * expandStagger + 620);
     }
 
