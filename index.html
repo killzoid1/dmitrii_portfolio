@@ -1986,6 +1986,14 @@
       videoModalFrame.src = '';
     }
 
+    const vkEmbedOverrides = {
+      '186622097_456243551': 'https://vk.ru/video_ext.php?oid=186622097&id=456243551&hash=23084e849e9e0c14&hd=3&autoplay=1',
+      '186622097_456243552': 'https://vk.ru/video_ext.php?oid=186622097&id=456243552&hash=476d5fad6ee22632&hd=3&autoplay=1',
+      '186622097_456243553': 'https://vk.ru/video_ext.php?oid=186622097&id=456243553&hash=03ca5848e415cca7&hd=3&autoplay=1',
+      '186622097_456243554': 'https://vk.ru/video_ext.php?oid=186622097&id=456243554&hash=d2818c6710e0a467&hd=3&autoplay=1',
+      '186622097_456243555': 'https://vk.ru/video_ext.php?oid=186622097&id=456243555&hash=94a752c5f1d19881&hd=3&autoplay=1'
+    };
+
     document.querySelectorAll('a.card').forEach(card => {
       const href = card.getAttribute('href') || '';
       const match = href.match(/vkvideo\.ru\/video(-?\d+)_(\d+)/i);
@@ -1997,7 +2005,8 @@
         e.preventDefault();
         const oid = match[1];
         const id = match[2];
-        const embedUrl = `https://vkvideo.ru/video_ext.php?oid=${oid}&id=${id}&hd=2&autoplay=1`;
+        const key = `${oid}_${id}`;
+        const embedUrl = vkEmbedOverrides[key] || `https://vkvideo.ru/video_ext.php?oid=${oid}&id=${id}&hd=2&autoplay=1`;
         const titleEl = card.querySelector('.card-title');
         openVkVideoModal(embedUrl, href, titleEl ? titleEl.textContent.trim() : 'VK Video');
       });
